@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="André de Castro Souza: mais de 15 anos em engenharia de aplicação, vendas técnicas B2B e desenvolvimento de negócios industriais. Ribeirão Preto, SP.">
+<meta name="theme-color" content="#141e2b">
+<title>André de Castro Souza | Engenharia de Aplicação e Vendas B2B</title>
+<style>
+:root{
+  --ink:#141e2b;--ink2:#1c293a;--paper:#f6f4ef;--white:#fffefa;--muted:#4e5a66;
+  --line:#d8d8d0;--accent:#ffac68;--burnt:#9b431a;--soft:#f8e7d8;
+  --wrap:1160px;--radius:18px;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;
+  scroll-behavior:smooth;scroll-padding-top:88px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-underline-offset:.22em}
+button,summary{font:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid #bb591c;outline-offset:5px;border-radius:4px}
+.dark a:focus-visible,.top a:focus-visible{outline-color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.09;letter-spacing:-.035em}
+.wrap{width:min(var(--wrap),calc(100% - 48px));margin-inline:auto}
+.kicker{font:700 .75rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--burnt)}
+.dark .kicker{color:var(--accent)}
+.skip{position:fixed;top:8px;left:8px;z-index:10;padding:10px 16px;background:var(--white);color:var(--ink);transform:translateY(-150%)}
+.skip:focus{transform:none}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#f7f8fa;border-bottom:1px solid #3a4352}
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;white-space:nowrap}
+.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--ink);font:800 .8rem/1 var(--mono)}
+.navlinks{display:flex;align-items:center;gap:22px}
+.navlinks a,.mobile-nav nav a{font-size:.85rem;font-weight:650;color:#d4dde8;text-decoration:none}
+.navlinks a:hover,.mobile-nav nav a:hover{color:var(--accent)}
+.navlinks .nav-contact{color:var(--accent)}
+.mobile-nav{display:none}
+.dark{background:var(--ink);color:#f9fafb}
+.hero{padding:clamp(55px,9vw,115px) 0 52px;overflow:hidden}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(28px,6vw,84px);align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,5.15rem);margin:16px 0 22px;line-height:1.01}
+.hero h1 span{display:block;color:var(--accent)}
+.hero-copy>p:not(.kicker){max-width:58ch;color:#d5dce6;font-size:clamp(1rem,1.8vw,1.16rem)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.65em;min-height:46px;padding:10px 17px;border:1px solid transparent;border-radius:8px;font-weight:750;font-size:.91rem;text-decoration:none}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-primary:hover{background:#ffc290}
+.btn-outline{border-color:#657383;color:#fff}
+.btn-outline:hover{background:#25354a}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px 20px;padding:21px 0 0;margin:35px 0 0;border-top:1px solid #435063;list-style:none;color:#d5dce6;font-size:.82rem}
+.hero-tags li::before{content:"";display:inline-block;width:5px;height:5px;margin:0 8px 2px 0;background:var(--accent)}
+.portrait{position:relative;isolation:isolate;margin:0;padding:9px;border:1px solid #526278;border-radius:24px;background:#233146;box-shadow:0 22px 55px #0b121f80}
+.portrait img{display:block;width:100%;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 35%;border-radius:17px;background:#233146}
+.portrait figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px;padding:12px 9px 4px;color:#eaf0f6;font-size:.84rem}
+.portrait figcaption span{color:var(--accent);font:700 .70rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.band{padding:clamp(52px,8vw,94px) 0}
+.band+.band:not(.dark){border-top:1px solid var(--line)}
+.heading{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:22px 36px;margin-bottom:28px}
+.heading h2,.contact h2{margin-top:9px;font-size:clamp(1.9rem,4.3vw,3.6rem)}
+.heading>p,.bodycopy p,.area p,.case-body p,.credentials p{color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:165px;padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--white);text-decoration:none}
+.metric.prime{background:var(--ink2);border-color:var(--ink2);color:#fff}
+.metric.primary-link:hover,.metric.primary-link:focus-visible{border-color:var(--accent)}
+.metric.primary-link{padding-right:28px}
+.metric.primary-link::after{content:"↘";position:absolute;top:14px;right:13px;color:var(--accent);font-size:.9rem}
+.metric small{font:700 .71rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--burnt)}
+.metric.prime small{color:var(--accent)}
+.metric strong{display:block;margin:8px 0 4px;font-size:clamp(1.46rem,2.7vw,2.62rem);line-height:1.04;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.metric b{line-height:1.3;font-size:.88rem}
+.metric p{margin-top:7px;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.metric.prime p{color:#d2dce9}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px 44px}
+.about-grid h2{margin-top:9px;font-size:clamp(1.9rem,4vw,3.25rem)}
+.bodycopy p+p{margin-top:14px}
+.bodycopy strong{color:var(--ink)}
+.credentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.area,.credentials article{padding:20px;background:var(--white);border:1px solid var(--line);border-radius:13px}
+.area h3,.credentials h3{font-size:1.13rem;line-height:1.25}
+.area p,.credentials p{margin-top:8px;font-size:.92rem}
+.carousel-tools{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;margin-bottom:12px;flex-wrap:wrap}
+.carousel-tools p{color:var(--muted);font-size:.86rem}
+.carousel-nav{display:flex;gap:8px}
+.carousel-nav[hidden]{display:none}
+.carousel-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #536172;border-radius:50%;background:var(--ink2);color:#fff;cursor:pointer;font-size:1.15rem}
+.carousel-nav button:hover:not([aria-disabled="true"]){background:var(--accent);color:var(--ink)}
+.carousel-nav button[aria-disabled="true"]{color:var(--muted);background:transparent;border-color:var(--line);cursor:default}
+.carousel-nav button:focus-visible,.areas:focus-visible{outline:3px solid #bb591c;outline-offset:3px}
+.areas{--card-width:calc((100% - 32px) / 3);display:grid;grid-auto-flow:column;grid-auto-columns:var(--card-width);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#9b431a #ebeae4;padding:4px 0 14px}
+.area{scroll-snap-align:start;min-width:0;padding:22px;border-top:3px solid var(--burnt)}
+.area.consulting{background:var(--ink2);border-color:var(--ink2);border-top-color:var(--accent);color:#fff}
+.area.consulting p{color:#dae4ef}
+.area svg{display:block;width:43px;height:43px;padding:9px;margin-bottom:15px;border-radius:10px;color:var(--burnt);background:var(--soft);stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.area.consulting svg{background:var(--accent);color:var(--ink)}
+@media print{
+  .carousel-tools{display:none}
+  .areas{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+  .area{break-inside:avoid}
+  .area.consulting,.area.consulting p{background:var(--white);color:var(--ink)}
+}
+.case-section{background:#ebeae4}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px}
+.case{border:1px solid var(--line);border-radius:13px;background:var(--white);overflow:hidden;scroll-margin-top:9px}
+.case[open]{border-color:#a86138}
+.case summary,.history summary{cursor:pointer;list-style:none}
+.case summary::-webkit-details-marker,.history summary::-webkit-details-marker{display:none}
+.case summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px;padding:19px}
+.case summary:focus-visible,.history summary:focus-visible,.mobile-nav summary:focus-visible{outline-offset:-4px}
+.case summary:hover,.history summary:hover{background:#faf1e8}
+.case summary .kicker{grid-column:1}
+.case h3{grid-column:1;font-size:1.19rem;line-height:1.25}
+.case .case-stat{grid-column:1;color:var(--muted);font-size:.85rem}
+.toggle{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line);border-radius:50%;color:var(--burnt);font-weight:800}
+.toggle::before{content:"+"}
+details[open]>summary>.toggle::before{content:"−"}
+.case summary .toggle{grid-column:2;grid-row:1 / 4}
+.case-body{padding:0 19px 19px}
+.case-body p{border-top:1px solid var(--line);padding-top:13px;font-size:.94rem}
+.timeline{list-style:none;padding:0;margin:0;border-left:1px solid #c3bfb4}
+.timeline li{position:relative;display:grid;grid-template-columns:minmax(145px,.32fr) minmax(0,1fr);gap:4px 18px;padding:0 0 20px 19px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border:2px solid var(--burnt);background:var(--paper);border-radius:50%}
+.timeline .date{color:var(--burnt);font:700 .76rem/1.55 var(--mono)}
+.timeline strong{display:block;line-height:1.35}
+.timeline .company{display:block;margin-top:3px;color:var(--muted);font-size:.92rem}
+.history{margin:19px 0 0 19px;border:1px solid var(--line);border-radius:13px;background:var(--white)}
+.history summary{border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;font-weight:750}
+.history .timeline{margin:6px 16px 18px}
+.history .timeline li::before{background:var(--white)}
+.contact{display:grid;grid-template-columns:1.2fr .8fr;gap:24px 42px;align-items:center}
+.contact p:not(.kicker){margin-top:14px;color:#d5dce6;max-width:59ch}
+.contact .location{font:700 .75rem/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.contact .actions{margin:0}
+footer{background:var(--ink);color:#c8d2df;border-top:1px solid #425064;padding:18px 0;font-size:.78rem}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:14px}}
+@media(max-width:760px){
+  :root{scroll-padding-top:77px}
+  .wrap{width:calc(100% - 32px)}
+  .navlinks{display:none}
+  .mobile-nav{display:block}
+  .mobile-nav summary{cursor:pointer;list-style:none;padding:8px 12px;border:1px solid #657383;border-radius:8px;font-size:.86rem;font-weight:750}
+  .mobile-nav summary::-webkit-details-marker{display:none}
+  .mobile-nav nav{position:absolute;top:100%;right:16px;left:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px;background:var(--ink2);border:1px solid #657383;border-radius:0 0 12px 12px}
+  .mobile-nav nav a{padding:8px}
+  .hero-layout,.heading,.about-grid,.contact{grid-template-columns:1fr}
+  .hero-layout{gap:26px}.portrait{width:min(100%,440px)}.hero-tags{margin-top:23px}.areas{--card-width:calc((100% - 16px) / 2)}
+}
+@media(max-width:510px){
+  .credentials,.cases{grid-template-columns:1fr}
+  .areas{--card-width:88%}
+  .timeline li{grid-template-columns:1fr}
+  .metric{padding:12px;min-height:155px}.metric.primary-link{padding-right:21px}.metric.primary-link::after{right:8px;top:9px}
+  .metric p{font-size:.79rem}.metric b{font-size:.82rem}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="top">
+  <div class="wrap navbar">
+    <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">AS</span> André de Castro Souza</a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a><a href="#numeros">Resultados</a><a href="#atuacao">Atuação</a><a href="#cases">Cases</a><a href="#trajetoria">Trajetória</a><a href="#contato" class="nav-contact">Contato</a>
+    </nav>
+    <details class="mobile-nav">
+      <summary>Menu</summary>
+      <nav aria-label="Navegação móvel">
+        <a href="#sobre">Sobre</a><a href="#numeros">Resultados</a><a href="#atuacao">Atuação</a><a href="#cases">Cases</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="conteudo">
+  <section id="inicio" class="hero dark" aria-labelledby="titulo">
+    <div class="wrap">
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <p class="kicker">Engenheiro de Automação e Sistemas</p>
+          <h1 id="titulo">Engenharia de aplicação.<span>Crescimento B2B.</span></h1>
+          <p>Conecto a necessidade técnica do cliente à proposta comercial e à capacidade de entrega. Dimensiono a solução antes de comprometer prazo, custo e margem.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#cases">Explorar os cases <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/andrecastrosouza/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="https://d31zra5bs5df64.cloudfront.net/prod/3CwYrEjqvL6DhAQQFUoAVHdFlRC/chat/3OFRj4S4Rb4SgeFuvzqWu390y5d/3OFSjotVifr053p3Pf4xSHJPL8L.jpg?Expires=1798825647&amp;Key-Pair-Id=K2FT0I8VPJSP5H&amp;Signature=DsP18AsmsINyI0hDkiiFtKszo3rptw~Fd5~0yEitVpEocRXVEIzDfb6mvSDHz9XbKCWn9viC8m3Jrkdon8BRiyYgHFQHGwe~rnzqy8Ay98nSA--gsO3ZzzJHdD4bdDQWG2W4fdskmew4MEXZtLWMf7AKKU8jFpbhTcxf3Fcv8sCJ0sbMqNKQ-xWy2OeuOHHCaaxU2z~NyEyusOngMEnvfO6ukqxhW7XgqZCiqZlo7mm7tkk~0uNJ52Jld-2ok~Bn58WNZSQtFJOzqDG~zhbVAR6TgKMVf~osxGpHeH~tFwPSQp71RKmFaqlBdcNm0W-aa7VIHwy60tf-Tk3KT2NNMw__" width="2250" height="1700" alt="Retrato profissional de André de Castro Souza" fetchpriority="high">
+          <figcaption><strong>André de Castro Souza</strong><span>Ribeirão Preto · SP</span></figcaption>
+        </figure>
+      </div>
+      <ul class="hero-tags" aria-label="Especialidades">
+        <li>Vendas técnicas B2B</li><li>Engenharia de aplicação</li><li>Desenvolvimento de negócios</li><li>Consultoria comercial</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="numeros" class="band">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">01 / Resultados</p><h2>Resultados em números</h2></div>
+        <p>Os indicadores têm base documental e escopos distintos. Resultados de equipe são apresentados como contribuição, não como vendas individuais.</p>
+      </div>
+      <div class="metrics">
+        <a class="metric prime primary-link" href="#case-dacarto"><small>Dacarto</small><strong>R$ 405 mil</strong><b>Valor do case</b><p>Redutor intercambiável para extrusora importada.</p></a>
+        <a class="metric prime primary-link" href="#case-eletrosert"><small>Eletrosert</small><strong>35 → 20</strong><b>Dias de prazo médio</b><p>Redução em 90 dias, em conjunto com o PCP.</p></a>
+        <a class="metric prime primary-link" href="#case-macopema"><small>Macopema</small><strong>+16%</strong><b>Entrada de pedidos</b><p>Contribuição em base agregada, de janeiro a novembro.</p></a>
+        <article class="metric prime"><small>Agimix</small><strong>R$ 14 mi</strong><b>Pipeline comercial</b><p>62 propostas, 59 clientes, 14 estados.</p></article>
+        <article class="metric"><small>Hovam</small><strong>13 + 24</strong><b>Profissionais + representantes</b><p>Escala de gestão de pessoas e canais.</p></article>
+        <article class="metric"><small>WEG-CESTARI</small><strong>14</strong><b>Empresas de representação</b><p>Coordenação de canais.</p></article>
+        <article class="metric"><small>TESE Motores</small><strong>5</strong><b>Vendedores</b><p>Supervisão em Ribeirão Preto.</p></article>
+        <article class="metric"><small>Trajetória</small><strong>15+</strong><b>Anos em vendas B2B</b><p>11 vínculos profissionais desde 2008.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="band">
+    <div class="wrap about-grid">
+      <div><p class="kicker">02 / Sobre</p><h2>Entre a engenharia do cliente e a capacidade de entrega</h2></div>
+      <div class="bodycopy">
+        <p>Sou <strong>Engenheiro de Automação e Sistemas (Mecatrônica)</strong> com mais de 15 anos em engenharia de aplicação e vendas técnicas, dimensionando redutores, motorredutores, motores, acionamentos e equipamentos de processo para diferentes operações industriais.</p>
+        <p>Atuo em especificação, equivalência técnica, homologação, retrofit e viabilidade de fornecimento. Também coordeno equipes e representantes, estruturo pipelines e desenvolvo mercados para ampliar a execução comercial sem perder o critério técnico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="atuacao" class="band">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">Atuação</p><h2 id="atuacao-titulo">Áreas de atuação</h2></div>
+        <p>Da especificação de equipamentos à organização de equipes, canais e processos de vendas industriais.</p>
+      </div>
+      <div class="carousel-tools">
+        <p id="atuacao-ajuda">Deslize ou role horizontalmente para explorar.</p>
+        <div class="carousel-nav" hidden>
+          <button type="button" data-step="-1" aria-label="Ver áreas anteriores" aria-controls="atuacao-cards">←</button>
+          <button type="button" data-step="1" aria-label="Ver próximas áreas" aria-controls="atuacao-cards">→</button>
+        </div>
+      </div>
+      <div class="areas" id="atuacao-cards" role="region" tabindex="0" aria-labelledby="atuacao-titulo" aria-describedby="atuacao-ajuda">
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/></svg>
+          <h3>Engenharia de aplicação</h3><p>Dimensionamento e especificação de redutores, motorredutores, motores e acionamentos. Equivalência técnica, homologação, retrofit e viabilidade de fornecimento antes do compromisso comercial.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 16l5-5 4 2 6-7m-5 0h5v5"/></svg>
+          <h3>Vendas técnicas B2B</h3><p>Prospecção, diagnóstico de necessidade e propostas técnicas para OEMs, usuários finais e distribuidores nos setores de alimentos, plástico, mineração, sucroenergético e metalmecânica.</p>
+        </article>
+        <article class="area consulting">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M8 3h8v4H8zM8 12l2 2 5-4M8 17h8"/></svg>
+          <h3>Consultoria comercial B2B</h3><p>Prestação de serviços para indústrias: diagnóstico do processo de vendas, revisão da gestão de carteira, canais e propostas, com plano de ação e indicadores de acompanhamento.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></svg>
+          <h3>Treinamento de equipes comerciais</h3><p>Treinamento de vendedores e representantes em portfólio técnico, diagnóstico e venda consultiva. Padronização de visitas, follow-up e gestão de carteira.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="2" y="17" width="7" height="5" rx="1"/><rect x="15" y="17" width="7" height="5" rx="1"/><path d="M12 7v5M5.5 17v-5h13v5"/></svg>
+          <h3>Reestruturação comercial</h3><p>Reorganização de setores e carteiras, revisão da política de descontos e implementação de rotinas de follow-up, com metas e prazos documentados.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6 6-2Z"/></svg>
+          <h3>Canais e desenvolvimento de negócios</h3><p>Coordenação de representantes e revendas, estruturação de pipeline, política de preços e abertura de mercados com base no domínio técnico do portfólio.</p>
+        </article>
+        <article class="area">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1"/></svg>
+          <h3>Procedimentos comerciais</h3><p>Estruturação de processos, portais de compras, controle de propostas e indicadores de conversão, ticket médio e forecast.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="band case-section">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">04 / Cases</p><h2>Projetos selecionados</h2></div>
+        <p>Abra cada case para ver o contexto, minha atuação e o resultado.</p>
+      </div>
+      <div class="cases">
+        <details id="case-dacarto" class="case" open>
+          <summary><span class="kicker">Engenharia de aplicação</span><h3>Dacarto</h3><span class="case-stat">R$ 405 mil · Redutor intercambiável</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="case-body"><p><strong>Desafio:</strong> substituir o redutor original de uma extrusora importada. <strong>Minha atuação:</strong> vendas técnicas e engenharia de aplicação em um projeto que dimensionou e desenvolveu um redutor intercambiável com o original.</p></div>
+        </details>
+        <details id="case-eletrosert" class="case">
+          <summary><span class="kicker">Reestruturação técnica e comercial</span><h3>Eletrosert</h3><span class="case-stat">De 35 para 20 dias de prazo médio</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="case-body"><p>Recomposição do setor em 90 dias e redução do prazo médio em conjunto com o PCP, com política de descontos e cadência de follow-up documentadas.</p></div>
+        </details>
+        <details id="case-macopema" class="case">
+          <summary><span class="kicker">Gestão de canais</span><h3>Macopema</h3><span class="case-stat">Contribuição para +16% na entrada de pedidos</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="case-body"><p>Coordenação e treinamento de 23 representantes em 9 estados, com contribuição para o crescimento na entrada de pedidos de janeiro a novembro e mapeamento de 1.022 clientes inativos.</p></div>
+        </details>
+        <details id="case-weg" class="case">
+          <summary><span class="kicker">Aplicação em grandes contas</span><h3>WEG-CESTARI</h3><span class="case-stat">14 empresas de representação</span><span class="toggle" aria-hidden="true"></span></summary>
+          <div class="case-body"><p>Coordenação de 14 empresas de representação e engenharia de aplicação em agendas com ADM, Bunge, BRF, Cargill e Granol.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="trajetoria" class="band">
+    <div class="wrap">
+      <div class="heading">
+        <div><p class="kicker">05 / Carreira</p><h2>Trajetória profissional</h2></div>
+        <p>Vendas técnicas, engenharia de aplicação, gestão comercial e exportação desde 2008.</p>
+      </div>
+      <ol class="timeline">
+        <li><span class="date">set–dez 2026</span><div><strong>Vendedor Técnico Externo</strong><span class="company">WB Equipamentos · Sertãozinho/SP</span></div></li>
+        <li><span class="date">dez 2025 – mar 2026</span><div><strong>Supervisor de Vendas</strong><span class="company">Eletrosert · Sertãozinho/SP</span></div></li>
+        <li><span class="date">mar–out 2025</span><div><strong>Engenheiro de Vendas Técnicas e Orçamentos</strong><span class="company">Agimix · Batatais/SP</span></div></li>
+        <li><span class="date">nov 2023 – nov 2024</span><div><strong>Supervisor Comercial</strong><span class="company">TESE Motores Elétricos · Ribeirão Preto/SP</span></div></li>
+        <li><span class="date">out 2022 – nov 2023</span><div><strong>Engenheiro de Vendas</strong><span class="company">Macopema · Monte Alto/SP</span></div></li>
+      </ol>
+      <details class="history">
+        <summary>Ver também a trajetória de 2008 a 2022 <span class="toggle" aria-hidden="true"></span></summary>
+        <ol class="timeline" start="6">
+          <li><span class="date">ago 2021 – set 2022</span><div><strong>Gerente de Vendas (PJ)</strong><span class="company">Hovam · Jaboticabal/SP</span></div></li>
+          <li><span class="date">mar 2017 – ago 2021</span><div><strong>Coordenador de Vendas Técnicas</strong><span class="company">WEG-CESTARI · Monte Alto/SP</span></div></li>
+          <li><span class="date">mar 2016 – mar 2017</span><div><strong>Coordenador de Exportação</strong><span class="company">Máquinas Furlan · Limeira/SP</span></div></li>
+          <li><span class="date">out 2014 – mar 2016</span><div><strong>Coordenador de Exportação</strong><span class="company">The Nice Group · Limeira/SP</span></div></li>
+          <li><span class="date">out 2009 – out 2014</span><div><strong>Analista de Vendas Técnicas</strong><span class="company">WEG-CESTARI · Monte Alto/SP</span></div></li>
+          <li><span class="date">mai 2008 – out 2009</span><div><strong>Estagiário</strong><span class="company">Tespro Amostradores de Processo · Guariba/SP</span></div></li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="formacao" class="band">
+    <div class="wrap">
+      <div class="heading"><div><p class="kicker">06 / Formação</p><h2>Formação, idiomas e análise comercial</h2></div></div>
+      <div class="credentials">
+        <article><h3>Formação e capacitação técnica</h3><p>Bacharelado em Engenharia de Automação e Sistemas (Mecatrônica) — UNIARA, 2011. Dimensionamento de Motores Elétricos (Cestari, 2010) e Dimensionamento de Redutores (WEG-Cestari, 2012).</p></article>
+        <article><h3>Idiomas</h3><p>Espanhol avançado · Inglês B2 (EF English Live, 2021) · Alemão introdutório.</p></article>
+        <article><h3>Ferramentas analíticas</h3><p>Python, ciência de dados e IA aplicados à produtividade comercial. Bootcamp Santander, Google AI Essentials (2025) e Elements of AI (University of Helsinki e MinnaLearn, 2026).</p></article>
+        <article><h3>Vendas, negociação e estratégia</h3><p>Marketing e Vendas B2B (USP, 2026), Negociações de Sucesso (University of Michigan, 2025) e Especialização Roadmap para a Estratégia (FIA Business School, 2026).</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="band dark">
+    <div class="wrap contact">
+      <div><p class="kicker">07 / Contato</p><h2>Vamos conversar?</h2><p>Aberto a oportunidades em <strong>engenharia de vendas</strong>, <strong>desenvolvimento de negócios</strong> e <strong>coordenação comercial</strong>, além de projetos de <strong>consultoria comercial</strong> para a indústria B2B.</p><p class="location">Ribeirão Preto, SP</p></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/andrecastrosouza/" target="_blank" rel="noopener noreferrer">Conectar no LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-outline" href="mailto:andrecastrosouza@gmail.com">Enviar e-mail</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 André de Castro Souza · Engenharia de Aplicação e Vendas B2B</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<script>
+(() => {
+  const mobileMenu = document.querySelector('.mobile-nav');
+  mobileMenu.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => { mobileMenu.open = false; });
+  });
+  mobileMenu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileMenu.open) {
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary').focus();
+    }
+  });
+  function openLinkedCase() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.matches('details.case')) target.open = true;
+  }
+  document.querySelectorAll('.primary-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) target.open = true;
+    });
+  });
+  window.addEventListener('hashchange', openLinkedCase);
+  openLinkedCase();
+
+  const track = document.getElementById('atuacao-cards');
+  const controls = document.querySelector('.carousel-nav');
+  const hint = document.getElementById('atuacao-ajuda');
+  const [prev, next] = controls.querySelectorAll('button');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function updateCarousel() {
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const overflowing = max > 2;
+    controls.hidden = !overflowing;
+    hint.hidden = !overflowing;
+    prev.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= max - 2));
+  }
+  function moveCarousel(direction) {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = track.firstElementChild.getBoundingClientRect().width + gap;
+    track.scrollBy({ left: direction * step, behavior: motion.matches ? 'instant' : 'smooth' });
+  }
+  [prev, next].forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') !== 'true') moveCarousel(Number(button.dataset.step));
+    });
+  });
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveCarousel(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  track.addEventListener('scroll', updateCarousel, { passive: true });
+  window.addEventListener('resize', updateCarousel);
+  hint.textContent = 'Use as setas ou deslize para explorar.';
+  updateCarousel();
+})();
+</script>
+</body>
+</html>
